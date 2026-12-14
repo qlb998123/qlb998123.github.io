@@ -19,3 +19,123 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,4vw,54px);li
 
 /* Balance biography and compact affiliation sidebar. */
 .hero{grid-template-columns:minmax(0,1fr) 230px;gap:76px}.hero .intro{max-width:66ch}.profile-aside{padding-top:12px}.profile-photo{width:180px;margin-bottom:20px}.profile-location{font-size:8px;letter-spacing:.7px;margin:15px 0 12px}.profile-aside h2{font-size:13px;line-height:1.75}.profile-aside p{font-size:12px;line-height:1.8;margin:13px 0 0}@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) 200px;gap:38px}.profile-photo{width:170px}}@media(max-width:650px){.hero{grid-template-columns:1fr;gap:26px}.hero .intro{max-width:none}.profile-aside{display:grid;grid-template-columns:115px minmax(0,1fr);column-gap:20px;align-content:start;padding-top:24px}.profile-photo{width:115px;grid-column:1;grid-row:1/4;margin:0}.profile-location{grid-column:2;margin:0 0 7px;font-size:7px}.profile-aside h2{grid-column:2;font-size:12px;line-height:1.6}.profile-aside p{grid-column:2;font-size:11px;margin:9px 0 0}}@media(max-width:360px){.profile-aside{grid-template-columns:90px minmax(0,1fr);column-gap:15px}.profile-photo{width:90px}.profile-aside h2{font-size:11px}}
+
+/* Motion is optional: keep every section readable without animation support. */
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes section-entry {
+  from { opacity: .55; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes reading-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-copy > :is(.eyebrow, h1, .hero-role), .profile-aside {
+    animation: rise-in .55s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  .hero h1 { animation-delay: 60ms; }
+  .hero-role { animation-delay: 120ms; }
+  .profile-aside { animation-delay: 160ms; }
+
+  .profile-links a, .doi-link, nav a, .filters button {
+    transition: color .18s, border-color .18s, background-color .18s;
+  }
+  .profile-links span, .nav-contact span, .contact-action a span {
+    display: inline-block;
+  }
+  .profile-links span, .profile-aside a span, .nav-contact span,
+  .contact-action a span, summary span, .menu span {
+    transition: transform .22s ease-out;
+  }
+  .profile-links a:is(:hover, :focus-visible) { border-color: var(--orange); }
+  .profile-links a:is(:hover, :focus-visible) span { transform: translateY(3px); }
+  :is(.profile-aside a, .nav-contact, .contact-action a):is(:hover, :focus-visible) span {
+    transform: translate(2px, -2px);
+  }
+  .menu[aria-expanded="true"] span { transform: rotate(45deg); }
+  nav.open, details[open] > p, .paper:not([hidden]) {
+    animation: rise-in .26s ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .research-card:hover { transform: translateY(-3px); }
+    .filters button:not(.active):hover { background: #eff6ff; color: var(--ink); }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--orange);
+      pointer-events: none;
+      z-index: 10;
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .section-heading, .research-card, .journey > div:first-child,
+    .timeline article, .skill-grid article, .contact {
+      animation: section-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+/* A seamless pair of dotted strands in the space beside the name. */
+@media screen {
+  .hero { position: relative; isolation: isolate; }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 58px 244px auto 335px;
+    height: 148px;
+    --period: 252px;
+    background: repeat-x left center / var(--period) auto;
+    mask-image: linear-gradient(90deg, transparent, black 25% 75%, transparent);
+    transform: rotate(-9deg);
+  }
+  .hero::before {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140'><defs><path id='s' pathLength='600' d='M-120 70q60 78 120 0t120 0 120 0 120 0' fill='none'/><g id='band' stroke='%2332a9fe' stroke-linecap='round'><use href='%23s' stroke-width='.85'/><use href='%23s' stroke-width='4' stroke-dasharray='.1 24.9'/><use href='%23s' x='6' stroke-width='2.6' stroke-dasharray='.1 7.4' opacity='.8'/><use href='%23s' x='12' stroke-width='2' stroke-dasharray='.1 5.9' opacity='.65'/><use href='%23s' x='18' stroke-width='1.6' stroke-dasharray='.1 4.9' opacity='.5'/><use href='%23s' x='24' stroke-width='1.3' stroke-dasharray='.1 4.9' opacity='.35'/></g></defs><use href='%23band' opacity='.8'/><use href='%23band' transform='translate(0 140) scale(1 -1)' opacity='.55'/></svg>");
+  }
+  .hero::after {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 140' fill='%2332a9fe'><path d='M14 55L44 17 87 28 103 57M114 92L153 117 184 86 221 94' fill='none' stroke='%2332a9fe' stroke-width='.6' opacity='.28'/><circle cx='44' cy='17' r='2'/><circle cx='87' cy='28' r='1.4'/><circle cx='153' cy='117' r='2.6'/><circle cx='184' cy='86' r='1.6'/><circle cx='221' cy='94' r='1.2'/><circle cx='22' cy='100' r='1.2'/><circle cx='139' cy='43' r='1.5'/><circle cx='82' cy='78' r='2'/><circle cx='200' cy='21' r='1.2'/></svg>");
+    opacity: .45;
+  }
+  @media (max-width: 960px) {
+    .hero::before, .hero::after { --period: 184px; right: 224px; left: 312px; }
+  }
+  @media (max-width: 800px) {
+    .hero::before, .hero::after {
+      inset: 3px 0 auto auto;
+      width: min(58%, 240px);
+      height: 68px;
+      --period: 116px;
+      transform: rotate(-5deg);
+    }
+  }
+  @media (max-width: 650px) {
+    .hero::before, .hero::after { top: 1px; height: 64px; --period: 108px; transform: rotate(-2deg); }
+  }
+}
+
+@keyframes helix-flow {
+  to { background-position-x: calc(-1 * var(--period)); }
+}
+@keyframes particle-drift {
+  to { translate: 10px -6px; opacity: .24; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero::before { animation: helix-flow 32s linear infinite; }
+  .hero::after { animation: particle-drift 6s ease-in-out infinite alternate; }
+}
