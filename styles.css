@@ -62,7 +62,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,4vw,54px);li
     animation: rise-in .26s ease-out;
   }
   @media (hover: hover) and (pointer: fine) {
-    .research-card:hover { transform: translateY(-3px); }
+    .research-card summary:hover { color: #1d4ed8; }
     .filters button:not(.active):hover { background: #eff6ff; color: var(--ink); }
   }
 
@@ -87,6 +87,22 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,4vw,54px);li
       animation-timeline: view();
       animation-range: entry 0% entry 65%;
     }
+  }
+}
+
+/* Keep expansion space below the summaries in the three-column layout. */
+@media (min-width: 651px) {
+  .research-card > p { flex: none; }
+  .research-card > details { flex: 1 0 auto; }
+
+  @supports (grid-template-rows: subgrid) {
+    .research-grid { row-gap: 0; }
+    .research-card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+    .research-card > .tags, .research-card > details { align-self: start; }
   }
 }
 
